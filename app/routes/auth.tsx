@@ -1,0 +1,59 @@
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router";
+import { usePuterStore } from "~/lib/puter";
+
+export const meta = () => [
+  { title: "ResumAI | Auth" },
+  { name: "description", content: "Log into your account" },
+];
+const Auth = () => {
+  const { isLoading, auth } = usePuterStore();
+
+  const navigate = useNavigate();
+
+  const location = useLocation();
+  //const params = URLSearchParams(location.search);
+  const next = location.search.split('next=')[1];
+  console.log("next = ",next);
+  console.log("location.search = ", location.search);
+
+  useEffect(() => {
+    if(auth.isAuthenticated) {
+        navigate(next);
+    }
+  } ,[auth.isAuthenticated, next, navigate]);
+
+  return (
+    <main className="bg-[url('/images/bg-main.svg')] bg-cover flex item-center justify-center min-h-screen">
+      <div className="gradient-border shadow-lg">
+        <section className="flex flex-col2 gap-8 bg-white rounded-2xl p-10">
+          <div className="flex flex-col items-center gap-2 text-center">
+            <h1>Welcome</h1>
+            <h2>Log in to continue ypur journey</h2>
+          </div>
+          <div>
+            {isLoading ? (
+              <button className="auth-button animate-pulse">
+                <p>Signing you up...</p>
+              </button>
+            ) : (
+              <>
+                {auth.isAuthenticated ? (
+                  <button className="auth-button" onClick={auth.signOut}>
+                    <p>Log out</p>
+                  </button>
+                ) : (
+                  <button className="auth-button" onClick={auth.signIn}>
+                    <p>Log In</p>
+                  </button>
+                )}
+              </>
+            )}
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+};
+
+export default Auth;
