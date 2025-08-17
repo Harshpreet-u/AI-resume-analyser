@@ -10,4 +10,4 @@ export function formatSize(bytes: number): string {
    return value.toFixed(2) + " " + sizes[i];
 }
 
-export const genrateUUID = () => crypto.randomUUID();
+export const generateUUID = () => crypto.randomUUID();
